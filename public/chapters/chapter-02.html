@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYSTEM OVERFLOW — Chapter 2: The Guild, The Quest, and The First Error</title>
+<style>
+  /* Chapter Nav */
+  .chapter-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: rgba(16,16,24,0.95);
+    border-bottom: 1px solid var(--panel-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  .chapter-nav a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid rgba(122,162,247,0.2);
+    border-radius: 6px;
+    transition: all 0.3s;
+  }
+  .chapter-nav a:hover { background: rgba(122,162,247,0.1); border-color: var(--accent); }
+  .chapter-nav .nav-title { font-family: 'Crimson Text', serif; font-size: 0.9rem; color: var(--dim); }
+  .chapter-nav .nav-disabled {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--dim);
+    padding: 6px 14px;
+    border: 1px solid var(--bg3);
+    border-radius: 6px;
+    opacity: 0.4;
+    cursor: default;
+  }
+</style>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+  :root {
+    --bg: #08080a;
+    --bg2: #0e0e13;
+    --bg3: #16161e;
+    --text: #e0e0e8;
+    --dim: #6a6a80;
+    --accent: #7aa2f7;
+    --accent2: #bb9af7;
+    --red: #f7768e;
+    --green: #9ece6a;
+    --orange: #e0af68;
+    --yellow: #e5c07b;
+    --cyan: #56b6c2;
+    --panel-bg: rgba(16,16,24,0.95);
+    --panel-border: #2a2a3a;
+    --glow-blue: rgba(122,162,247,0.15);
+    --glow-purple: rgba(187,154,247,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    line-height: 1.9;
+    font-size: 17px;
+    overflow-x: hidden;
+  }
+
+  /* ===== GLOBAL ANIMATIONS ===== */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 5px rgba(122,162,247,0.3); }
+    50% { box-shadow: 0 0 25px rgba(122,162,247,0.8), 0 0 50px rgba(122,162,247,0.3); }
+  }
+
+  @keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes screenShake {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-8px, 4px); }
+    20% { transform: translate(6px, -6px); }
+    30% { transform: translate(-4px, 8px); }
+    40% { transform: translate(10px, -2px); }
+    50% { transform: translate(-6px, 2px); }
+    60% { transform: translate(0px, -8px); }
+    70% { transform: translate(8px, 6px); }
+    80% { transform: translate(-2px, -4px); }
+    90% { transform: translate(4px, 10px); }
+  }
+
+  @keyframes impactFlash {
+    0% { background: rgba(247,118,142,0.3); }
+    100% { background: transparent; }
+  }
+
+  @keyframes floatUp {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-80px); }
+  }
+
+  @keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-fade { animation: fadeIn 0.8s ease forwards; }
+  .animate-slide-left { animation: slideInLeft 0.8s ease forwards; }
+  .animate-slide-right { animation: slideInRight 0.8s ease forwards; }
+  .animate-zoom { animation: zoomIn 0.6s ease forwards; }
+
+  /* ===== HERO / CHAPTER HEADER ===== */
+  .chapter-hero {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(122,162,247,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(187,154,247,0.04) 0%, transparent 50%),
+      var(--bg);
+    padding: 60px 20px;
+    overflow: hidden;
+  }
+
+  .chapter-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='grid' width='60' height='60' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 60 0 L 0 0 0 60' fill='none' stroke='rgba(122,162,247,0.03)' stroke-width='0.5'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23grid)'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    animation: fadeIn 2s ease;
+  }
+
+  .chapter-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.8;
+    position: relative;
+  }
+
+  .chapter-title {
+    font-family: 'Crimson Text', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .chapter-title em {
+    font-style: italic;
+    color: var(--accent2);
+  }
+
+  .chapter-subtitle {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1.1rem;
+    color: var(--dim);
+    max-width: 500px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .chapter-preview-box {
+    margin-top: 40px;
+    padding: 16px 28px;
+    background: rgba(122,162,247,0.05);
+    border: 1px solid rgba(122,162,247,0.15);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    position: relative;
+    animation: pulse 3s infinite;
+  }
+
+  .chapter-preview-box .blink {
+    animation: blink 1.2s infinite;
+    color: var(--green);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+    animation: floatUp 2s infinite;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .content {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 24px 120px;
+    position: relative;
+  }
+
+  .content > * { animation: fadeIn 0.8s ease forwards; }
+
+  .content p {
+    margin-bottom: 1.6em;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .content p:first-of-type::first-letter {
+    font-family: 'Crimson Text', serif;
+    font-size: 3.4em;
+    float: left;
+    line-height: 0.8;
+    margin: 6px 14px 0 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ===== SCENE BREAK ===== */
+  .scene-break {
+    text-align: center;
+    margin: 50px 0;
+    color: var(--dim);
+    letter-spacing: 0.5em;
+    font-size: 0.85rem;
+    position: relative;
+  }
+
+  .scene-break::before, .scene-break::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--panel-border));
+  }
+
+  .scene-break::before { left: 0; }
+  .scene-break::after { right: 0; background: linear-gradient(90deg, var(--panel-border), transparent); }
+
+  /* ===== ANIME-STYLE SYSTEM NOTIFICATION ===== */
+  .anime-notif {
+    background: var(--panel-bg);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 30px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: var(--text);
+    position: relative;
+    animation: glow 3s infinite, fadeIn 0.6s ease;
+    box-shadow: 0 0 30px rgba(122,162,247,0.05);
+    overflow: hidden;
+  }
+
+  .anime-notif::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+  }
+
+  .anime-notif .notif-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .anime-notif .notif-header .icon {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  .anime-notif .notif-line {
+    display: block;
+    padding-left: 18px;
+    border-left: 1px solid rgba(122,162,247,0.15);
+  }
+
+  .anime-notif .notif-line.success { color: var(--green); }
+  .anime-notif .notif-line.warning { color: var(--orange); }
+  .anime-notif .notif-line.danger { color: var(--red); }
+  .anime-notif .notif-line.highlight { color: var(--accent2); font-weight: 500; }
+
+  /* ===== VISUAL NOVEL DIALOGUE ===== */
+  .vn-dialogue {
+    margin: 30px 0;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(16,16,24,0.95), rgba(22,22,30,0.9));
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    position: relative;
+    animation: fadeIn 0.6s ease;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+
+  .vn-dialogue .speaker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .vn-dialogue .speaker.ryuken { color: var(--accent); }
+  .vn-dialogue .speaker.npc { color: var(--yellow); }
+  .vn-dialogue .speaker.mystery { color: var(--red); }
+
+  .vn-dialogue .speaker::before {
+    content: '▸ ';
+    color: var(--dim);
+  }
+
+  .vn-dialogue .dialogue-text {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.7;
+    padding-left: 12px;
+    border-left: 2px solid rgba(122,162,247,0.2);
+  }
+
+  .vn-dialogue .dialogue-text.important {
+    color: var(--accent2);
+    font-weight: 600;
+    border-left-color: var(--accent2);
+  }
+
+  /* ===== THOUGHT BUBBLE ===== */
+  .thought-box {
+    margin: 20px 0;
+    padding: 16px 24px;
+    background: rgba(187,154,247,0.04);
+    border-left: 2px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--dim);
+    animation: slideInRight 0.6s ease;
+  }
+
+  /* ===== ATMOSPHERE QUOTE ===== */
+  .atmo-quote {
+    border: 1px solid rgba(187,154,247,0.12);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 30px 0;
+    background: linear-gradient(135deg, rgba(187,154,247,0.03), transparent);
+    font-family: 'Crimson Text', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--accent2);
+    line-height: 1.8;
+    text-align: center;
+    position: relative;
+    animation: zoomIn 0.6s ease;
+  }
+
+  .atmo-quote::before, .atmo-quote::after {
+    content: '"';
+    font-size: 2.5rem;
+    color: var(--accent2);
+    opacity: 0.3;
+    position: absolute;
+  }
+
+  .atmo-quote::before { top: -5px; left: 10px; }
+  .atmo-quote::after { bottom: -25px; right: 10px; }
+
+  /* ===== BATTLE SCENE ===== */
+  .battle-scene {
+    margin: 40px 0;
+    padding: 30px 24px;
+    background: linear-gradient(180deg, rgba(247,118,142,0.05), rgba(247,118,142,0.02), transparent);
+    border: 1px solid rgba(247,118,142,0.15);
+    border-radius: 12px;
+    position: relative;
+    animation: zoomIn 0.5s ease;
+    overflow: hidden;
+  }
+
+  .battle-scene::before {
+    content: '⚔ BATTLE ⚔';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg);
+    padding: 0 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+
+  .battle-scene.shake {
+    animation: screenShake 0.5s ease, impactFlash 0.3s ease;
+  }
+
+  /* Battle HUD */
+  .battle-hud {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .battle-unit {
+    padding: 14px 18px;
+    background: var(--bg2);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+  }
+
+  .battle-unit .unit-name {
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .battle-unit .unit-name.enemy { color: var(--red); }
+  .battle-unit .unit-name.ally { color: var(--green); }
+
+  .hp-bar {
+    width: 100%;
+    height: 8px;
+    background: #1a1a24;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+
+  .hp-bar .hp-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    position: relative;
+  }
+
+  .hp-bar .hp-fill.high { background: linear-gradient(90deg, var(--green), #7ecf5e); }
+  .hp-bar .hp-fill.medium { background: linear-gradient(90deg, var(--orange), #d4a04a); }
+  .hp-bar .hp-fill.low { background: linear-gradient(90deg, var(--red), #d05a72); }
+
+  .hp-text {
+    font-size: 0.7rem;
+    color: var(--dim);
+    margin-top: 2px;
+  }
+
+  .battle-vs {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--red);
+    text-shadow: 0 0 20px rgba(247,118,142,0.3);
+    animation: pulse 2s infinite;
+  }
+
+  /* Battle action text */
+  .battle-action {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--orange);
+    margin: 12px 0;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .battle-action.attack {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .battle-action.dodge {
+    color: var(--cyan);
+  }
+
+  .battle-action.skill {
+    color: var(--accent2);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .battle-action.critical {
+    color: var(--yellow);
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-shadow: 0 0 20px rgba(229,192,123,0.5);
+    animation: zoomIn 0.3s ease;
+  }
+
+  /* Damage numbers */
+  .damage-number {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--red);
+    text-shadow: 0 0 15px rgba(247,118,142,0.6);
+    animation: floatUp 1.2s ease forwards;
+  }
+
+  .damage-number.heal {
+    color: var(--green);
+    text-shadow: 0 0 15px rgba(158,206,106,0.6);
+  }
+
+  /* ===== LEVEL UP ===== */
+  .levelup-box {
+    margin: 30px 0;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, rgba(187,154,247,0.08), rgba(122,162,247,0.05));
+    border: 1px solid var(--accent2);
+    border-radius: 12px;
+    text-align: center;
+    animation: glow 2s infinite, zoomIn 0.6s ease;
+    position: relative;
+  }
+
+  .levelup-box::before {
+    content: '▲ LEVEL UP ▲';
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+
+  .levelup-box .level-number {
+    font-family: 'Crimson Text', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--accent2);
+    text-shadow: 0 0 30px rgba(187,154,247,0.3);
+  }
+
+  .levelup-box .level-stats {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text);
+    line-height: 2;
+    margin-top: 8px;
+  }
+
+  .levelup-box .level-stats .stat-up { color: var(--green); }
+  .levelup-box .level-stats .skill-unlock { color: var(--accent); font-weight: 500; }
+
+  /* ===== CHAPTER END ===== */
+  .chapter-end {
+    margin-top: 80px;
+    padding: 40px;
+    background: linear-gradient(135deg, var(--bg2), var(--bg3));
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+  }
+
+  .chapter-end::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 25%; right: 25%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .chapter-end h2 {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+  }
+
+  .chapter-end .next-preview {
+    margin-top: 16px;
+    padding: 14px;
+    background: rgba(122,162,247,0.04);
+    border: 1px dashed rgba(122,162,247,0.15);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--dim);
+    line-height: 1.7;
+  }
+
+  .chapter-end .next-preview .blink {
+    animation: blink 1.2s infinite;
+    color: var(--accent);
+  }
+
+  .chapter-end .next-preview .highlight {
+    color: var(--accent2);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .content { padding: 30px 16px 80px; }
+    .content p { font-size: 16px; }
+    .battle-hud { grid-template-columns: 1fr; }
+    .battle-vs { font-size: 1.2rem; }
+    .vn-dialogue { padding: 14px 16px; }
+    .anime-notif { padding: 14px 16px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CHAPTER NAV -->
+<nav class="chapter-nav">
+  <a href="../index.html">← Index</a>
+  <a href="chapter-01.html">← Prev</a>
+  <span class="nav-title">Ch.2 — The Guild, The Quest, and The First Error</span>
+  <span class="nav-disabled">Next →</span>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="chapter-hero">
+  <div class="chapter-number">Chapter 02</div>
+  <h1 class="chapter-title">The Guild, The Quest,<br>and <em>The First Error</em></h1>
+  <p class="chapter-subtitle">Seorang System Admin di dunia tanpa debugger.<br>Hanya otak, skill, dan nyawa yang dipertaruhkan.</p>
+
+  <div class="chapter-preview-box">
+    <span class="blink">▶</span> NOW LOADING... <span class="blink">▶</span>
+  </div>
+
+  <div class="scroll-indicator">▼ SCROLL ▼</div>
+</section>
+
+<!-- ============ CONTENT ============ -->
+<div class="content">
+
+<p>Malam pertama di dunia lain. Ryuken terbaring di atas tempat tidur kayu yang keras, dengan selimut wol tipis yang tidak cukup hangat untuk mencegah menggigil. Kamar penginapan murah di Desa Thornfield — satu-satunya yang bisa ia bayar dengan recehan yang tersisa di sakunya. Dari luar, suara jangkrik asing bercampur dengan lolongan hewan di kejauhan. Di langit-langit kayu yang penuh retakan, dia bisa melihat bayangan api lilin yang menari-nari dari ruang bawah.</p>
+
+<p>Matanya terpejam. Pikirannya berputar.</p>
+
+<div class="thought-box">
+  "Ini semua nyata. Aku di sini. Di dunia bernama Vaelthara. Dengan skill... System Admin. Ini bukan mimpi."
+</div>
+
+<p>Dia mengangkat tangan kanannya. Panel status muncul — transparan, melayang di udara, merespons gerakan jarinya. Seperti hologram di film-film fiksi ilmiah yang dulu ia tonton di laptop usangnya.</p>
+
+<div class="anime-notif">
+  <div class="notif-header">
+    <span class="icon"></span> SYSTEM: STATUS UPDATE
+  </div>
+  <span class="notif-line">Istirahat malam selesai.</span>
+  <span class="notif-line success">HP: Full recovery</span>
+  <span class="notif-line success">Stamina: Full recovery</span>
+  <span class="notif-line warning">⚠ Pencernaan masih adaptasi dengan makanan dunia lain</span>
+  <span class="notif-line">Lokasi: Desa Thornfield, Elyria, Vaelthara</span>
+  <span class="notif-line highlight">Quest aktif: Selamatkan Desa Thornfield (Sisa 6 hari)</span>
+</div>
+
+<p>Ryuken duduk di tepi tempat tidur. Kakinya menyentuh lantai kayu yang dingin. Dia meraih sepatu lari bekas yang sudah bolong di bagian jempol — satu-satunya sepatu yang ia miliki. <span class="thought">"Besok. Besok aku harus cari tahu lebih banyak. Mulai dari Guild."</span></p>
+
+<div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+<h2 style="font-family: 'Crimson Text', serif; font-size: 1.6rem; font-weight: 400; color: var(--accent); margin-bottom: 16px; text-align: center;">— Thornfield Adventurer's Guild —</h2>
+
+<p>Gedung itu lebih besar dari yang ia bayangkan. Terbuat dari batu abu-abu dan kayu jati yang diukir dengan motif binatang dan tumbuhan. Di atas pintu masuk, sebuah papan kayu besar tergantung dengan tulisan cat emas yang sudah mulai pudar: <em>"Thornfield Adventurer's Guild — Established Year 342"</em>. Daun pintu ganda dari kayu tebal terbuka lebar — menampakkan ruangan yang ramai.</p>
+
+<p>Di dalam, puluhan orang duduk di meja-meja panjang. Ada petualang berbaju zirah, pedagang dengan jubah sutra, dan beberapa petani yang duduk di pojok sambil minum bir dari cangkir kayu. Dinding ruangan dipenuhi papan pengumuman yang ditempeli kertas-kertas berisi tawaran quest. Di sisi utara, sebuah meja kayu besar tempat seorang perempuan paruh baya dengan rambut disanggul rapi duduk — dia sedang menulis dengan pena bulu di atas buku besar. Di atas kepalanya, sebuah papan melayang — transparan, biru, berisi teks yang bergerak.</p>
+
+<div class="anime-notif" style="animation: glow 3s infinite, fadeIn 0.6s ease;">
+  <div class="notif-header">
+    <span class="icon"></span> NETWORK VISION: ACTIVE
+  </div>
+  <span class="notif-line">Mendeteksi sistem informasi lokal...</span>
+  <span class="notif-line success">✓ Guild database: Terhubung</span>
+  <span class="notif-line success">✓ Quest board: Online</span>
+  <span class="notif-line success">✓ Member registry: Terdeteksi</span>
+  <span class="notif-line warning">⚠ Enkripsi lokal: Lemah — dapat diakses</span>
+  <span class="notif-line highlight">[Skill System Admin: Ready]</span>
+</div>
+
+<p>Ryuken menahan napas. <span class="thought">"Network Vision-ku bisa membaca data guild... seperti aku terhubung ke server lokal."</span></p>
+
+<p>Seorang pemuda berseragam hijau — petugas Guild — mendekat. Matanya menatap penampilan Ryuken: kaos Linux, jeans robek, sneakers usang. Alisnya terangkat.</p>
+
+<div class="vn-dialogue">
+  <div class="speaker npc">Petugas Guild — LARS</div>
+  <div class="dialogue-text">"Hei, kamu... pakaianmu aneh sekali. Orang asing?"</div>
+</div>
+
+<p>Ryuken mengangguk.</p>
+
+<div class="vn-dialogue">
+  <div class="speaker npc">Lars</div>
+  <div class="dialogue-text">"Dari mana?"</div>
+</div>
+
+<div class="vn-dialogue">
+  <div class="speaker ryuken">Ryuken</div>
+  <div class="dialogue-text">"Dari... jauh. Sangat jauh. Aku ingin mendaftar sebagai petualang."</div>
+</div>
+
+<p>Lars mengerutkan dahi, lalu mengangkat bahu. <span class="dialogue">"Ikuti aku."</span></p>
+
+<p>Ryuken dibawa ke meja registrasi. Perempuan paruh baya itu — <strong>Mira</strong>, namanya tertera di lencana — mengeluarkan sebuah formulir kulit yang sudah menguning.</p>
+
+<div class="vn-dialogue">
+  <div class="speaker npc">Mira — Kepala Guild</div>
+  <div class="dialogue-text">"Nama?"</div>
+</div>
+
+<div class="vn-dialogue">
+  <div class="speaker ryuken">Ryuken</div>
+  <div class="dialogue-text">"Ryuken."</div>
+</div>
+
+<div class="vn-dialogue">
+  <div class="speaker npc">Mira</div>
+  <div class="dialogue-text">"Asal?"</div>
+</div>
+
+<div class="vn-dialogue">
+  <div class="speaker ryuken">Ryuken</div>
+  <div class="dialogue-text" style="border-left-color: var(--dim);">(Jeda panjang)... "Dunia lain."</div>
+</div>
+
+<p>Mira berhenti menulis. Matanya yang sayu menatap Ryuken — lama. Kemudian dia meletakkan pena bulunya dan menghela napas.</p>
+
+<div class="vn-dialogue">
+  <div class="speaker npc">Mira</div>
+  <div class="dialogue-text important">"Kedua kalinya dalam sebulan."</div>
+</div>
+
+<p>Ryuken tersentak. <span class="thought">"Apa?"</span></p>
+
+<div class="vn-dialogue">
+  <div class="speaker npc">Mira</div>
+  <div class="dialogue-text">"Ada orang lain sebelum kamu — sekitar sebulan lalu. Datang dengan pakaian aneh, bicara aneh, bilang dia dari 'dunia lain'. Cewek. Muda. Pake kacamata. Namanya..." Mira menunjuk ke suatu sudut papan pengumuman yang kosong. "...sudah lama pergi. Katanya dia cari sesuatu."</div>
+</div>
+
+<p>Jantung Ryuken berdegup lebih kencang. <span class="thought">"Ada yang datang sebelum aku. Dari dunia yang sama? Atau... siapa?"</span></p>
+
+<div class="atmo-quote">
+  "Di dunia ini, aku bukan yang pertama. Tapi mungkin — aku yang terakhir."
+</div>
+
+<p>Ryuken mendaftar sebagai petualang kelas <strong>F</strong> — peringkat terendah. Sebuah lencana logam kecil disematkan di dadanya. Nomor registrasi: 4427.</p>
+
+<div class="anime-notif">
+  <div class="notif-header">
+    <span class="icon"></span> SYSTEM: GUILD REGISTRATION COMPLETE
+  </div>
+  <span class="notif-line success">✓ Registered as Adventurer (Rank F)</span>
+  <span class="notif-line success">✓ Guild ID: #4427</span>
+  <span class="notif-line warning">⚠ Peringkat F — quest terbatas</span>
+  <span class="notif-line highlight">Quest baru tersedia di papan pengumuman</span>
+</div>
+
+<p>Ryuken berjalan ke papan pengumuman. Puluhan kertas — mulai dari mencari kucing hilang sampai berburu monster peringkat B. Matanya menyusuri satu per satu. Lalu tangannya berhenti di satu kertas yang sudah lusuh, pinggirnya robek, tulisan tangan dengan tinta merah yang sudah pudar.</p>
+
+<p style="text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; padding: 12px; background: var(--bg2); border-radius: 6px; border-left: 3px solid var(--red);">
+  <strong style="color: var(--red);">[QUEST — PERINGATAN]</strong><br>
+  <strong>Lokasi:</strong> Hutan Oakwood Timur<br>
+  <strong>Target:</strong> Investigasi laporan Dark Creatures<br>
+  <strong>Tingkat Bahaya:</strong> B (Meningkat)<br>
+  <strong>Hadiah:</strong> 100 koin emas + 80 EXP<br>
+  <strong>Catatan:</strong> Tiga petualang rank D telah hilang di hutan ini. Hanya untuk yang berpengalaman.
+</p>
+
+<p>Ryuken menelan ludah. <span class="thought">"Dark Creatures... ini quest yang sama dengan notifikasi semalam."</span></p>
+
+<p>Dia merobek kertas itu dari papan — sebuah tanda bahwa quest diterima. Beberapa petualang di belakangnya menoleh, melihat quest itu, lalu tertawa kecil.</p>
+
+<div class="vn-dialogue">
+  <div class="speaker npc">Petualang Tak Dikenal</div>
+  <div class="dialogue-text">"Heh, rank F ambil quest rank B? Gila atau nekat?"</div>
+</div>
+
+<p>Ryuken tidak menjawab. Dia melipat kertas itu dan memasukkannya ke saku celana. <span class="thought">"Aku tidak punya pilihan. Hanya quest ini yang relevan dengan notifikasi sistem."</span></p>
+
+<div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+<h2 style="font-family: 'Crimson Text', serif; font-size: 1.6rem; font-weight: 400; color: var(--accent); margin-bottom: 16px; text-align: center;">— Hutan Oakwood Timur —</h2>
+
+<p>Hutan itu gelap. Tidak seperti hutan tropis yang ia kenal di Jawa — hutan ini adalah hutan subtropis dengan pohon-pohon raksasa yang cabangnya menjulang tinggi menutupi langit. Di bawahnya, kabut tipis mengambang sekitar 30 cm dari tanah. Cahaya matahari hanya masuk dalam garis-garis tipis, menciptakan bayangan panjang yang bergerak-gerak seolah-olah hidup.</p>
+
+<p>Ryuken berjalan perlahan, napasnya membentuk uap tipis di udara yang dingin. Tangannya memegang pedang pendek — satu-satunya senjata yang bisa ia beli di toko peralatan bekas di desa. Pedang itu berkarat di beberapa bagian, dan ujungnya sudah tumpul. Tapi setidaknya, lebih baik daripada tangan kosong.</p>
+
+<p>Network Vision-nya aktif — dia bisa melihat garis-garis energi biru tipis yang menghubungkan pepohonan, batu, dan path di depannya. Seperti melihat dunia melalui mode debugger. Setiap objek memiliki data: nama, level, HP.</p>
+
+<div class="thought-box">
+  "Ini bukan game. Tapi sistemnya bekerja seperti game. Artinya... pasti ada celah. Selalu ada celah."
+</div>
+
+<p>Kemudian, di kejauhan — garis energi biru berubah menjadi <strong>merah</strong>.</p>
+
+<div class="anime-notif" style="border-color: var(--red);">
+  <div class="notif-header" style="color: var(--red);">
+    <span class="icon" style="background: var(--red);"></span> WARNING: ENEMY DETECTED
+  </div>
+  <span class="notif-line danger">Entitas tidak dikenal dalam radius 50 meter</span>
+  <span class="notif-line danger">Level: ?? (Tidak dapat dibaca)</span>
+  <span class="notif-line warning">⚠ Disarankan: Mundur</span>
+</div>
+
+<p>Ryuken tidak mundur. Dia berjalan lebih dekat — jari-jarinya mencengkeram gagang pedang. Dari balik semak, suara geraman rendah bergema — suara yang membuat bulu kuduknya berdiri.</p>
+
+<p>Dark Creature itu muncul — seekor serigala raksasa dengan tinggi bahu mencapai pinggang orang dewasa. Bulunya hitam pekat mengkilap, matanya merah menyala tanpa pupil, dan dari mulutnya, cairan gelap menetes perlahan.</p>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; padding: 14px; background: var(--bg2); border: 1px solid var(--panel-border); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;">
+  <div><span style="color: var(--accent);">▸ Shadow Wolf</span> — Lv.12 ★★</div>
+  <div><span style="color: var(--dim);">HP:</span> <span style="color: var(--red);">850/850</span></div>
+</div>
+
+<div class="battle-scene">
+
+  <div class="battle-hud">
+    <div class="battle-unit">
+      <div class="unit-name ally">⚔ Ryuken (Lv.1)</div>
+      <div class="hp-bar"><div class="hp-fill high" style="width: 70%;"></div></div>
+      <div class="hp-text">HP: 140/200</div>
+    </div>
+    <div class="battle-vs">VS</div>
+    <div class="battle-unit">
+      <div class="unit-name enemy">🐺 Shadow Wolf (Lv.12)</div>
+      <div class="hp-bar"><div class="hp-fill high" style="width: 100%;"></div></div>
+      <div class="hp-text" style="text-align: right;">HP: 850/850</div>
+    </div>
+  </div>
+
+  <div style="height: 1px; background: linear-gradient(90deg, transparent, var(--red), transparent); margin: 16px 0;"></div>
+
+  <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--dim); margin-bottom: 12px;">[Turn 1]</p>
+
+  <div class="battle-action attack">⚡ RYUKEN — Serangan Pendek!</div>
+
+  <p style="font-size: 0.9rem; color: var(--dim); font-style: italic; margin: 8px 0;">Ryuken berlari ke depan, pedang diayunkan ke leher Shadow Wolf.</p>
+
+  <div class="battle-action dodge">✖ Shadow Wolf — Menghindar!</div>
+
+  <p style="font-size: 0.9rem; color: var(--dim); font-style: italic; margin: 8px 0;">Serigala itu bergerak dengan kecepatan yang tidak masuk akal. Tubuh hitamnya menghilang dan muncul kembali dua meter di samping.</p>
+
+  <div class="battle-action attack" style="color: var(--red);">💥 Shadow Wolf — Cakar Hitam!</div>
+
+  <!-- Shake effect via class -->
+  <div style="animation: screenShake 0.3s ease, impactFlash 0.2s ease; padding: 8px; margin: 6px 0; border-radius: 6px;">
+    <span class="damage-number">-47 DAMAGE!</span>
+    <p style="font-size: 0.85rem; color: var(--dim); margin-top: 4px;">Ryuken terpental ke belakang, punggungnya menghantam pohon. Darah mengalir dari luka robek di lengan kirinya.</p>
+  </div>
+
+  <div style="height: 1px; background: linear-gradient(90deg, transparent, var(--accent2), transparent); margin: 16px 0;"></div>
+
+  <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--dim); margin-bottom: 12px;">[Turn 2]</p>
+
+  <div class="thought-box" style="margin: 8px 0;">
+    "Bodoh. Aku gak bisa menang secara fisik. Levelku 1, lawan level 12. Ini enggak balance..."
+  </div>
+
+  <div class="vn-dialogue" style="margin: 10px 0;">
+    <div class="speaker ryuken">Ryuken (berbisik)</div>
+    <div class="dialogue-text">"...System Admin."</div>
+  </div>
+
+  <div class="battle-action skill">🔍 SKIL AKTIF: SYSTEM ADMIN — ERROR SCAN!</div>
+
+  <p style="font-size: 0.9rem; color: var(--dim); font-style: italic; margin: 8px 0;">Ryuken mengulurkan tangan kanannya — jendela data muncul di depan matanya. Ratusan baris kode melintas di pandangannya, membacanya dalam kecepatan tinggi. Informasi tentang Shadow Wolf — seperti membuka file log binatang tersebut.</p>
+
+  <div class="anime-notif" style="margin: 10px 0; font-size: 0.8rem;">
+    <div class="notif-header">
+      <span class="icon"></span> SYSTEM ADMIN: DATA ANALISIS
+    </div>
+    <span class="notif-line">Shadow Wolf — Lv.12</span>
+    <span class="notif-line">HP: 803/850</span>
+    <span class="notif-line">Defense: 45 (Fisik), 12 (Sihir)</span>
+    <span class="notif-line">Weakness: <span class="sys-value" style="color: var(--green);">Cahaya, area tenggorokan (0.5s recovery)</span></span>
+    <span class="notif-line danger">Anomaly: Gerakan direkam — pola lompatan ke kiri selalu didahului oleh getaran otot paha kiri 0.3 detik sebelum</span>
+    <span class="notif-line highlight">[Exploit Window: 0.3 detik — cukup untuk satu serangan]</span>
+  </div>
+
+  <div class="thought-box" style="margin: 8px 0;">
+    "Pola gerakannya bisa kubaca. 0.3 detik. Aku cuma perlu satu serangan yang tepat."
+  </div>
+
+  <div style="height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin: 16px 0;"></div>
+
+  <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--dim); margin-bottom: 12px;">[Turn 3 — Final]</p>
+
+  <p style="font-size: 0.9rem; color: var(--text); margin: 8px 0;">Shadow Wolf menerkam. Ryuken melihat otot paha kirinya menegang — 0.3 detik sebelum lompatan. Dia bergerak. Bukan mundur — tapi ke samping, setengah langkah ke kanan, lalu dorongan badan ke depan dengan pedang diarahkan ke atas.</p>
+
+  <div class="battle-action critical">⚡ CRITICAL HIT! WEAK POINT STRIKE! ⚡</div>
+
+  <div style="animation: screenShake 0.2s ease; padding: 8px; border-radius: 6px;">
+    <span class="damage-number" style="font-size: 2rem;">-612 DAMAGE!</span>
+  </div>
+
+  <p style="font-size: 0.9rem; color: var(--dim); font-style: italic; margin: 8px 0;">Pedang Ryuken menembus tenggorokan Shadow Wolf — tepat di titik lemah yang terdeteksi oleh Network Vision. Tubuh serigala itu bergetar, lalu jatuh ke samping dengan suara gedebuk berat. Darah hitam mengalir di tanah — lalu menguap menjadi kabut tipis.</p>
+
+  <div class="battle-action" style="color: var(--green);">✦ SHADOW WOLF — DEFEATED ✦</div>
+
+  <div class="battle-hud" style="margin-top: 16px;">
+    <div class="battle-unit">
+      <div class="unit-name ally">⚔ Ryuken (Lv.1)</div>
+      <div class="hp-bar"><div class="hp-fill low" style="width: 35%;"></div></div>
+      <div class="hp-text">HP: 70/200 — Luka berat</div>
+    </div>
+    <div style="text-align: center; color: var(--green); font-size: 1.2rem;">✗</div>
+    <div class="battle-unit">
+      <div class="unit-name enemy" style="color: var(--dim); text-decoration: line-through;">🐺 Shadow Wolf (Lv.12)</div>
+      <div class="hp-bar"><div class="hp-fill" style="width: 0%; background: var(--dim);"></div></div>
+      <div class="hp-text" style="text-align: right;">HP: 0/850 — ELIMINATED</div>
+    </div>
+  </div>
+
+</div> <!-- END BATTLE SCENE -->
+
+<p>Ryuken jatuh berlutut. Pedang di tangannya terlepas. Tubuhnya gemetar — bukan karena ketakutan, tapi karena adrenalin yang masih mengalir deras di pembuluh darahnya. Dia menunduk ke arah tubuh Shadow Wolf yang perlahan memudar menjadi partikel hitam, meninggalkan setitik kristal gelap di tanah tempat ia jatuh.</p>
+
+<div class="anime-notif">
+  <div class="notif-header">
+    <span class="icon"></span> SYSTEM: FIRST COMBAT RESULT
+  </div>
+  <span class="notif-line success">✓ Shadow Wolf — Eliminated</span>
+  <span class="notif-line success">✓ EXP: +120 (Bonus first boss kill)</span>
+  <span class="notif-line success">✓ Dark Crystal: Diperoleh (Material langka)</span>
+  <span class="notif-line highlight">Level Up! Lv.1 → Lv.3</span>
+</div>
+
+<div class="levelup-box">
+  <div class="level-number">LEVEL UP! Lv.1 → Lv.3</div>
+  <div class="level-stats">
+    <span class="stat-up">+5 Strength</span><br>
+    <span class="stat-up">+4 Agility</span><br>
+    <span class="stat-up">+8 Intelligence</span><br>
+    <span class="stat-up">+3 Vitality</span><br><br>
+    <span class="skill-unlock">▸ Skill Baru: Override Permission Lv.1 — Memaksa akses ke sistem yang terkunci. Cooldown: 24 jam.</span><br><br>
+    <span class="skill-unlock">▸ System Admin Lv.1 → Lv.2 — Error scan radius +50%</span>
+  </div>
+</div>
+
+<p>Ryuken terduduk di tanah, napasnya berat. Tangan kirinya memegang luka robek di lengan kanannya. Sakit. Tapi dia masih hidup. Dia baru saja membunuh monster level 12 dengan level 1 — seorang System Admin di dunia yang tidak mengenal debugger.</p>
+
+<div class="atmo-quote">
+  "Otak adalah senjata paling tajam. Dan di dunia ini — aku akan membuktikan bahwa <em>error</em> adalah celah yang bisa dihancurkan."
+</div>
+
+<p>Dia berdiri — perlahan, dengan lutut yang masih goyah. Tapi matanya berbeda. Ada api baru di sana. Bukan api petualang yang naif — tapi api seorang admin yang baru saja menemukan bahwa <em>ia bisa menulis ulang aturan mainnya sendiri.</em></p>
+
+<div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+<p>Di langit Oakwood Timur, matahari mulai tenggelam. Hutan kembali sunyi. Ryuken berjalan kembali ke desa, langkahnya pincang, luka di lengannya masih mengeluarkan darah tipis. Tapi di sakunya — Dark Crystal berkilau, bukti bahwa ia bisa bertahan.</p>
+
+<p>Di puncak bukit yang jauh, di balik kabut tipis yang menyelimuti puncak menara utara, sesosok bayangan duduk di balkon batu. Cahaya lampu minyak dari jendela belakang menerpa kacamatanya yang tipis — persegi panjang, logam tipis. Rambut panjang hitam lurus tertiup angin malam. Di bibirnya — senyum tipis.</p>
+
+<div class="vn-dialogue">
+  <div class="speaker mystery">???</div>
+  <div class="dialogue-text important">"Dia menggunakan Error Scan... pada pertarungan pertamanya."</div>
+</div>
+
+<p>Gadis itu menutup buku catatan di pangkuannya. Jari-jarinya menyentuh lencana perak di lehernya — lencana yang sama dengan yang dikenakan Karina di masa lalu.</p>
+
+<div class="vn-dialogue">
+  <div class="speaker mystery">???</div>
+  <div class="dialogue-text">"Mungkin kau benar, Karina. Mungkin dia memang yang kita tunggu."</div>
+</div>
+
+<p>Gadis itu berdiri. Jubah putihnya berkibar. Dia melangkah ke dalam menara — dan pintu kayu raksasa menutup di belakangnya.</p>
+
+<div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+<div class="chapter-end">
+  <h2>— End of Chapter 2 —</h2>
+  <div class="next-preview">
+    <span class="blink">▶</span> NEXT: Chapter 3 — <span class="highlight">"The Girl in the Tower"</span><br>
+    Sosok misterius di menara utara. Siapa dia? Dan apa hubungannya dengan Karina — orang dari dunia yang sama yang datang sebelum Ryuken?<br><br>
+    <span style="color: var(--dim); font-size: 0.8rem;">Petualangan baru akan segera dimulai...</span>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="chapter-nav" style="border-top: 1px solid var(--panel-border); border-bottom: none; margin-top: 40px; border-radius: 0 0 10px 10px;">
+  <a href="../index.html">← Index</a>
+  <a href="chapter-01.html">← Prev</a>
+  <span class="nav-title">Ch.2 — The Guild, The Quest, and The First Error</span>
+  <span class="nav-disabled">Next →</span>
+</nav>
+
+</div>
+
+</body>
+</html>

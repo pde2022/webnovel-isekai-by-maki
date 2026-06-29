@@ -1,0 +1,2 @@
+# stdlib only — no external dependencies needed
+# Python 3.11+ built-in http.server

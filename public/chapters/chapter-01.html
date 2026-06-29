@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYSTEM OVERFLOW — Chapter 1: Loading New World</title>
+<style>
+  /* Chapter Nav */
+  .chapter-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: rgba(16,16,24,0.95);
+    border-bottom: 1px solid var(--panel-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  .chapter-nav a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid rgba(122,162,247,0.2);
+    border-radius: 6px;
+    transition: all 0.3s;
+  }
+  .chapter-nav a:hover { background: rgba(122,162,247,0.1); border-color: var(--accent); }
+  .chapter-nav .nav-title { font-family: 'Crimson Text', serif; font-size: 0.9rem; color: var(--dim); }
+  .chapter-nav .nav-disabled {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--dim);
+    padding: 6px 14px;
+    border: 1px solid var(--bg3);
+    border-radius: 6px;
+    opacity: 0.4;
+    cursor: default;
+  }
+</style>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap');
+
+  :root {
+    --bg: #0d0d0f;
+    --bg2: #141418;
+    --bg3: #1a1a1f;
+    --text: #e0e0e4;
+    --dim: #8888a0;
+    --accent: #7aa2f7;
+    --accent2: #bb9af7;
+    --red: #f7768e;
+    --green: #9ece6a;
+    --orange: #e0af68;
+    --panel-bg: #16161e;
+    --panel-border: #2a2a3a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    line-height: 1.9;
+    font-size: 17px;
+    overflow-x: hidden;
+  }
+
+  /* Hero section */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(122,162,247,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(187,154,247,0.05) 0%, transparent 50%),
+      var(--bg);
+    padding: 60px 20px;
+  }
+
+  .hero-title {
+    font-family: 'Crimson Text', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-shadow: 0 0 60px rgba(122,162,247,0.3);
+  }
+
+  .hero-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--dim);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .hero-chapter {
+    margin-top: 40px;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    color: var(--accent2);
+    opacity: 0.8;
+  }
+
+  .divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 60px auto;
+  }
+
+  /* Main content */
+  .content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 120px;
+  }
+
+  .content p {
+    margin-bottom: 1.6em;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .content p:first-of-type::first-letter {
+    font-family: 'Crimson Text', serif;
+    font-size: 3.2em;
+    float: left;
+    line-height: 0.8;
+    margin: 6px 12px 0 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .scene-break {
+    text-align: center;
+    margin: 50px 0;
+    color: var(--dim);
+    letter-spacing: 0.5em;
+    font-size: 0.85rem;
+  }
+
+  .dialogue {
+    font-style: italic;
+    color: var(--text);
+  }
+
+  .thought {
+    color: var(--dim);
+    font-style: italic;
+  }
+
+  .emphasis {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .danger {
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  .success {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .warning {
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  /* System Notification Panel */
+  .system-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin: 30px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--text);
+    position: relative;
+  }
+
+  .system-panel::before {
+    content: '[ SYSTEM NOTIFICATION ]';
+    position: absolute;
+    top: -11px;
+    left: 20px;
+    background: var(--panel-bg);
+    padding: 0 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .system-panel .sys-label {
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .system-panel .sys-value {
+    color: var(--text);
+  }
+
+  .system-panel .sys-highlight {
+    color: var(--accent2);
+    font-weight: 600;
+  }
+
+  .system-panel .sys-lock {
+    color: var(--dim);
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+
+  .system-panel .sys-success {
+    color: var(--green);
+  }
+
+  .system-panel .sys-danger {
+    color: var(--red);
+  }
+
+  .system-panel .sys-warning {
+    color: var(--orange);
+  }
+
+  /* Status Panel */
+  .status-panel {
+    background: var(--bg2);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin: 30px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 2;
+    color: var(--text);
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .status-panel::before {
+    content: '[ STATUS PANEL ]';
+    position: absolute;
+    top: -11px;
+    left: 24px;
+    background: var(--bg2);
+    padding: 0 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--accent2);
+    text-transform: uppercase;
+  }
+
+  .status-panel .stat-name {
+    color: var(--accent2);
+    font-weight: 600;
+  }
+
+  .status-panel .stat-value {
+    color: var(--text);
+  }
+
+  .status-panel .stat-bar {
+    color: var(--green);
+  }
+
+  .status-panel .stat-lock {
+    color: var(--dim);
+    opacity: 0.5;
+  }
+
+  .status-panel .skill-name {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .status-panel .skill-desc {
+    color: var(--dim);
+    font-size: 0.8rem;
+  }
+
+  /* Atmospheric quote */
+  .atmosphere-quote {
+    border-left: 2px solid var(--accent2);
+    padding: 16px 24px;
+    margin: 30px 0;
+    background: rgba(187,154,247,0.03);
+    border-radius: 0 6px 6px 0;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--accent2);
+    line-height: 1.8;
+  }
+
+  /* Chapter end */
+  .chapter-end {
+    text-align: center;
+    margin-top: 80px;
+    padding: 40px;
+    background: var(--bg2);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+  }
+
+  .chapter-end h2 {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+  }
+
+  .chapter-end p {
+    margin-top: 12px;
+    color: var(--dim);
+    font-size: 0.9rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .content { padding: 30px 16px 80px; }
+    .content p { font-size: 16px; }
+    .system-panel, .status-panel { padding: 16px 18px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CHAPTER NAV -->
+<nav class="chapter-nav">
+  <a href="../index.html">← Index</a>
+  <span class="nav-title">Ch.1 — Loading New World</span>
+  <a href="chapter-02.html">Next →</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-title">System Overflow</div>
+  <div class="hero-subtitle">A Fantasy Isekai — swords, magic, and admin privileges</div>
+  <div class="hero-chapter">Chapter 1 : Loading New World</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<p>Kota kecil di pinggiran Jawa Tengah tidak pernah tidur benar — selalu ada suara dari warung kopi yang buka 24 jam, ada suara motor yang lewat di gang sempit, ada suara jangkrik yang saling bersahutan dari semak-semak dekat sungai. Tapi <strong>Ryuken</strong> tidak mendengar semua itu. Yang didengarnya hanyalah suara pendingin CPU kotor yang berputar berisik, suara ketikan mechanical keyboard yang sudah berkarat, dan sesekali suara helaan napasnya sendiri yang panjang dan lelah.</p>
+
+<p>Di kamar kos berukuran 3x4 meter, di pojok ruangan yang hanya diterangi oleh cahaya layar monitor dan lampu neon kuning di atas pintu, Ryuken duduk di atas kursi plastik yang busanya sudah tipis. Layar monitor tua 15 inci itu menampilkan barisan kode — error log server yang tidak pernah habis. Database timeout. Connection refused. Memory allocation failed. Pagi ini sudah yang kelima kalinya dia menerima chat dari atasan: <em>"Server error lagi, segera fix."</em></p>
+
+<p>Ryuken mengangkat wajahnya ke langit-langit. Cat tembok sudah mengelupas di beberapa bagian. Pipa air di pojok ruangan berkarat. Dari balik dinding tipis, terdengar suara tetangga yang nonton sinetron dengan volume keras. Dia menelan ludah. Kopi instan di gelas kaca sudah dingin sejam lalu — tapi dia tetap menyeruputnya, karena itulah satu-satunya yang membuatnya tetap terjaga.</p>
+
+<p><span class="thought">"Dua tahun... dua tahun kerja di sini,"</span> gumamnya dalam hati. <span class="thought">"Gaji UMR. Kerja jam 9 pagi sampai jam 2 pagi. Kalo server error jam 3 pagi, harus langsung fix. Gak ada libur. Gak ada istirahat."</span></p>
+
+<p>Dia melihat ke layar monitor. Angka di pojok kanan atas: <strong>2:47 AM</strong>. Malam ini, server utama rumah sakit mengalami error lagi. Bukan pertama kalinya. Bukan kedua, bukan ketiga. Sudah puluhan kali — dan setiap kali, Ryuken yang harus membersihkan semuanya, sendirian, tanpa bantuan siapapun. Tim IT-nya cuma tiga orang. Satu dipecat bulan lalu. Satu lagi resign karena gak tahan. Sisa Ryuken — satu-satunya yang bertahan.</p>
+
+<p>Dia membuka task manager. RAM terpakai: 94%. CPU: 87%. Proses yang berjalan: 237. Beberapa di antaranya bahkan tidak dikenali — virus atau malware yang tidak sempat dia bersihkan karena terlalu banyak pekerjaan lain.</p>
+
+<p><span class="thought">"Aku butuh istirahat,"</span> pikirnya. <span class="thought">"Tapi kalo aku berhenti, siapa yang perbaiki? Siapa yang jagain server? Siapa yang selamatkan data pasien rumah sakit?"</span></p>
+
+<p>Di sinilah Ryuken — bukan pahlawan, bukan orang hebat. Hanya anak muda biasa yang terjebak dalam pekerjaan yang menguras hidupnya. Gak ada impian besar. Gak ada cita-cita mulia. Yang ada hanya keinginan sederhana: makan enak sekali sehari, tidur nyenyak semalam, dan tidak pernah lagi mendengar notifikasi error di tengah malam.</p>
+
+<p>Tapi malam ini... malam ini berbeda.</p>
+
+<div class="divider" style="margin: 40px auto;"></div>
+
+<p>Jari-jarinya berhenti mengetik. Layar monitor berkedip — sekali. Ryuken menaikkan alis. Dia tidak menyentuh keyboard. Layar berkedip lagi — dua kali. Kemudian tiga kali. Cahaya layar menjadi lebih terang, hingga menyilaukan matanya.</p>
+
+<p>"Heh— apa ini?"</p>
+
+<p>Ryuken mundur selangkah. Layar monitor tidak berkedip lagi — tapi berubah. Seluruh permukaan layar menjadi putih terang, tanpa teks, tanpa gambar. Hanya cahaya murni yang memancar dari dalam monitor. Cahaya itu tidak panas — justru dingin, seperti angin yang bertiup dari dalam layar.</p>
+
+<p>Dia berdiri. Kursi plastik yang didudukinya bergeser ke belakang dengan suara gesekan yang tajam. Jantungnya berdegup kencang. Otaknya — otak programmer yang terbiasa logis — sedang berusaha mencari penjelasan: <em>"Ini bug di monitor? Power surge? Short circuit?"</em></p>
+
+<p>Tapi tidak ada penjelasan logis untuk apa yang terjadi selanjutnya.</p>
+
+<p>Cahaya putih dari layar menjadi lebih terang. Lebih terang. Lebih terang lagi. Hingga Ryuken tidak bisa lagi melihat apapun — hanya cahaya, cahaya, cahaya. Tangannya refleks menutupi mata. Telinganya berdenging. Seluruh tubuhnya terasa seperti ditarik ke depan — ke arah layar — ke dalam sesuatu yang tidak bisa ia pahami.</p>
+
+<p><span class="danger">"TIDAK—" </span></p>
+
+<p>Suara terakhir yang didengarnya sebelum semuanya gelap adalah suara mouse click — satu kali, lembut, seolah ada tangan tak terlihat yang menekan tombol <strong>Enter</strong> di dunia lain.</p>
+
+<div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+<p>Gelap. Total gelap. Tidak ada suara. Tidak ada bau. Tidak ada gravitasi. Ryuken merasa seperti melayang di ruang kosong — atau mungkin dia sudah mati. Pikiran itu muncul begitu saja, tanpa emosi: <em>"Aku sudah mati. Mungkin kena serangan jantung di depan monitor. Mungkin kena stroke karena begadang terus. Mungkin—" </em></p>
+
+<p>Kemudian, cahaya.</p>
+
+<p>Bukan cahaya monitor. Bukan cahaya lampu neon. Cahaya ini hangat, lembut, dan terasa hidup — seperti sinar matahari pagi yang masuk melalui jendela kamar kos yang tidak pernah ia tutup rapat. Ryuken membuka matanya perlahan. Penglihatannya kabur untuk beberapa detik, lalu perlahan menjadi jelas.</p>
+
+<p>Langit. Langit yang biru. Biru yang tidak pernah ia lihat sebelumnya — biru murni, tanpa polusi, tanpa asap pabrik, tanpa kabut asap kendaraan. Awan putih bergerak perlahan seperti kapas yang mengambang di kolam tenang. Udara yang masuk ke paru-parunya terasa bersih — begitu bersih hingga rasanya seperti pertama kali ia bernapas.</p>
+
+<p>Ryuken berbaring di atas rumput hijau. Rumput yang lembut, basah oleh embun pagi, dan harum seperti tanah setelah hujan. Dia mengangkat wajahnya. Di sekelilingnya, padang rumput membentang sejauh mata memandang. Di kejauhan, pegunungan menjulang — puncaknya tertutup salju yang berkilau di bawah sinar matahari. Di arah lain, hutan lebat yang hijau, dengan pepohonan raksasa yang dedaunannya bergerak-gerak seolah bernafas.</p>
+
+<p><span class="thought">"Ini... di mana aku?"</span></p>
+
+<p>Ryuken berdiri. Kakinya masih goyah. Tubuhnya terasa ringan — entah karena kekurangan nutrisi selama bertahun-tahun, atau karena memang di sini segalanya terasa berbeda. Dia menoleh ke kiri. Di kejauhan, sebuah desa kecil — rumah-rumah kayu dengan atap jerami, jalan tanah yang berkelok, asap tipis mengepul dari cerobong dapur. Di sisi lain, lautan gandum yang bergoyang tertiup angin.</p>
+
+<p>Lalu, sebuah jendela transparan muncul di depannya — seperti Heads-Up Display (HUD) yang biasa ia lihat di game online. Tapi ini bukan di layar monitor. Ini ada di depan matanya, transparan, bergerak mengikuti arah pandangannya.</p>
+
+<div class="system-panel">
+  <span class="sys-label">// System Booting...</span>
+  <span class="sys-success">✓ Core module: Online</span><br>
+  <span class="sys-success">✓ User profile: Loaded</span><br>
+  <span class="sys-success">✓ World map: Connected</span><br>
+  <span class="sys-warning">⚠ Magic detection: 0%</span><br>
+  <span class="sys-danger">✗ Physical stats: Below average</span><br><br>
+  <span class="sys-label">// Welcome, user.</span>
+  <span class="sys-value">You have been transported to <span class="sys-highlight">Vaelthara</span>.</span><br>
+  <span class="sys-value">Please check your <span class="sys-highlight">Status Panel</span> for details.</span>
+</div>
+
+<p>Ryuken menatap layar transparan di depan matanya. Jari-jarinya gemetar. Dia mengangkat tangan kanannya — jendela itu bergerak, mengikuti gerakan tangannya, seperti layar sentuh yang tak terlihat.</p>
+
+<p><span class="thought">"Apa ini...?"</span></p>
+
+<p>Sebuah notifikasi baru muncul:</p>
+
+<div class="system-panel">
+  <span class="sys-label">// Notification</span>
+  <span class="sys-value">Kamu adalah pengguna pertama dari <span class="sys-highlight">Dunia Earth</span> yang terdampar di Vaelthara dalam 100 tahun terakhir.</span><br>
+  <span class="sys-value">Skill awal telah ditentukan berdasarkan data hidupmu:</span><br><br>
+  <span class="sys-highlight">▸ Skill Awal: System Admin (Lv.1)</span><br>
+  <span class="sys-value">Kemampuan mengakses dan memanipulasi data di sekitar pengguna.</span>
+</div>
+
+<div class="status-panel">
+  <span class="stat-name">Nama:</span> <span class="stat-value">Ryuken</span><br>
+  <span class="stat-name">Kelas:</span> <span class="stat-value">System Admin (Awal)</span><br>
+  <span class="stat-name">Level:</span> <span class="stat-value">1</span><br>
+  <span class="stat-name">EXP:</span> <span class="stat-value">0 / 100</span><br><br>
+  <span class="stat-name">Strength:</span> <span class="stat-value">12</span> <span class="stat-bar">█░░░░░░░░░</span><br>
+  <span class="stat-name">Agility:</span> <span class="stat-value">11</span> <span class="stat-bar">█░░░░░░░░░</span><br>
+  <span class="stat-name">Intelligence:</span> <span class="stat-value">95</span> <span class="stat-bar">█████████░</span><br>
+  <span class="stat-name">Magic:</span> <span class="stat-value">0</span> <span class="stat-lock">░░░░░░░░░░ (Tidak terdeteksi)</span><br><br>
+  <span class="skill-name">Skill 1: System Admin Lv.1</span><br>
+  <span class="skill-desc">&nbsp;&nbsp;Kemampuan mengakses dan memanipulasi data di sekitar pengguna.</span><br>
+  <span class="skill-desc">&nbsp;&nbsp;Termasuk: Analisis struktur, error detection, override permission.</span><br><br>
+  <span class="skill-name">Skill 2: Network Vision Lv.1</span><br>
+  <span class="skill-desc">&nbsp;&nbsp;Melihat koneksi antar makhluk/objek sebagai garis-garis energi.</span><br>
+  <span class="skill-desc">&nbsp;&nbsp;Terhubung ke "server" mana pun dalam radius 100 meter.</span><br><br>
+  <span class="skill-name">Skill 3: Root Access Lv.0 (Locked)</span><br>
+  <span class="skill-desc">&nbsp;&nbsp;<span class="stat-lock">Kemampuan untuk mengubah sistem dunia secara langsung. Terkunci.</span></span>
+</div>
+
+<p>Ryuken berdiri di padang rumput, dikelilingi oleh ladang gandum yang bergerak tertiup angin. Udara segar, wangi tanah basah. Di kejauhan, kastil raksasa berdiri — dikelilingi dinding batu yang tinggi, dengan bendera merah berkibar di menara-menaranya.</p>
+
+<p><span class="thought">"Ini bukan mimpi,"</span> gumamnya pelan. <span class="thought">"Tubuhku terasa nyata. Angin ini nyata. Rumput ini nyata. Semuanya... nyata."</span></p>
+
+<p>Dia berjalan perlahan ke arah desa. Kakinya menapak di atas jalan tanah yang berdebu. Di sepanjang jalan, dia melihat detail-detail kecil yang tidak ada di dunia asalnya: bunga liar yang tumbuh di tepi jalan, kupu-kupu bersayap biru yang terbang rendah, suara burung yang berbeda dari burung-burung yang biasa ia dengar di kos-kosannya.</p>
+
+<div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+<p>Desa <strong>Thornfield</strong> — nama yang tertera di papan kayu yang tertempel di gerbang masuk. Sebuah desa kecil yang terlihat seperti keluar dari dongeng Eropa abad pertengahan — rumah-rumah kayu dengan atap jerami, jalan tanah yang berkelok, kandang kuda di pinggir jalan, pasar kecil dengan penjual buah dan sayuran segar.</p>
+
+<p>Anak-anak bermain di jalan utama. Beberapa orang dewasa berjalan dengan pakaian sederhana — tunik, celana panjang, sepatu kulit. Beberapa membawa keranjang berisi sayuran. Seorang petani menarik gerbong kecil berisi tong kayu.</p>
+
+<p>Ryuken berhenti di tengah jalan. Dia merasa seperti asing — pakaiannya: kaos hitam bergambar logo Linux, jeans robek di lutut, sneakers usang. Semua mata tertuju padanya. Seorang wanita tua menoleh, matanya menyipit — kemudian berbalik dan berjalan lebih cepat.</p>
+
+<p><span class="thought">"Aku terlihat berbeda di sini,"</span> pikirnya. <span class="thought">"Pakaianku... tidak cocok."</span></p>
+
+<p>Seorang pemuda berhenti di depannya. Pemuda itu mengenakan tunik hijau dengan apron kulit — mungkin pedagang atau pengrajin. Dia menatap Ryuken dengan campuran rasa ingin tahu dan kecurigaan.</p>
+
+<p><span class="dialogue">"Hei, kamu orang asing ya?"</span> tanya pemuda itu dengan aksen yang aneh — familiar tapi sedikit berbeda dari bahasa Indonesia. <span class="dialogue">"Dari mana kamu datang? Aku gak pernah lihat pakaian seperti itu di sini."</span></p>
+
+<p>Ryuken menelan ludah. Otaknya berusaha memproses — <em>"Ini NPC? Manusia asli? Dunia ini punya penduduk asli?"</em></p>
+
+<p><span class="dialogue">"Aku... dari tempat yang jauh,"</span> jawab Ryuken pelan. Suaranya terasa kering di tenggorokannya. <span class="dialogue">"Bisa tolong... jelaskan di mana aku ini?"</span></p>
+
+<p>Pemuda itu mengerutkan dahi. <span class="dialogue">"Desa Thornfield, provinsi Elyria, kerajaan Vaelthara. Kamu gak tahu ini?"</span></p>
+
+<p>Ryuken mengangguk pelan. <span class="thought">"Vaelthara... nama yang sama dengan di panel notifikasi tadi."</span></p>
+
+<p><span class="dialogue">"Kamu kayaknya kelelahan,"</span> kata pemuda itu, nada suaranya sedikit lebih lembut. <span class="dialogue">"Mending ke warung sana, minta makan. Harganya murah. Tapi..."</span> dia menunjuk pakaian Ryuken. <span class="dialogue">"Kamu mungkin ditolak kalo pake baju kayak gitu. Orang sini agak aneh kalo lihat yang beda."</span></p>
+
+<div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+<p>Ryuken duduk di tepi jalan, punggungnya bersandar di tembok kayu. Di depannya, sebuah mangkuk berisi sup kental — sup yang baru saja ia beli dari warung kecil dengan sisa uang yang entah bagaimana masih ada di sakunya. Rasanya hangat, gurih, berbeda dari makanan instan yang biasa ia makan di kamar kos. Ada sayuran yang tidak ia kenali, daging yang empuk, dan rempah yang meninggalkan rasa pedas ringan di ujung lidah.</p>
+
+<p>Dia makan perlahan. Setelah beberapa suap, perutnya terasa hangat — sesuatu yang sudah lama tidak ia rasakan. Perut yang benar-benar terisi, bukan sekadar diisi karena kewajiban.</p>
+
+<p>Kemudian, panel notifikasi muncul lagi:</p>
+
+<div class="system-panel">
+  <span class="sys-label">// Status Update</span>
+  <span class="sys-value">HP pulih: <span class="sys-success">+15</span></span><br>
+  <span class="sys-value">Stamina pulih: <span class="sys-success">+20</span></span><br>
+  <span class="sys-value">Mood: <span class="sys-warning">Netral</span></span><br><br>
+  <span class="sys-label">// New Quest Discovered:</span>
+  <span class="sys-value">"<span class="sys-highlight">Selamatkan Desa Thornfield dari serangan Dark Creatures.</span>"</span><br>
+  <span class="sys-value">Hadiah: <span class="sys-success">100 EXP, 50 Koin Emas</span></span><br>
+  <span class="sys-warning">⚠ Deadline: 7 hari lagi</span>
+</div>
+
+<p>Ryuken menatap panel notifikasi itu. Jantungnya berdegup lebih cepat. <span class="thought">"Serangan Dark Creatures... deadline 7 hari... ini dunia apa sih sebenarnya?"</span></p>
+
+<p>Dia berdiri. Di kejauhan, langit sore mulai oranye. Awan bergerak perlahan ke arah barat. Udara menjadi lebih sejuk. Di desa, beberapa rumah sudah menyalakan lampu minyak. Suara tawa anak-anak terdengar dari kejauhan.</p>
+
+<p>Ryuken menghela napas panjang. Dia tidak tahu harus mulai dari mana. Dia tidak punya senjata, tidak punya sihir, tidak punya pengalaman bertarung. Yang dia punya hanyalah otak — otak yang terbiasa memecahkan masalah, mengurai error, menemukan celah di sistem yang paling rumit sekalipun.</p>
+
+<p><span class="thought">"Oke,"</span> pikirnya. <span class="thought">"Kalau ini benar-benar dunia yang berjalan seperti sistem komputer... maka aku harus berpikir seperti administrator."</span></p>
+
+<p>Dia melihat ke langit yang mulai gelap. Malam pertama di dunia baru. Dia tidak tahu apa yang akan terjadi besok — apakah akan ada monster, apakah akan ada bahaya, apakah akan ada jawaban atas semua pertanyaan di kepalanya. Tapi satu hal yang dia tahu: dia harus bertahan. Setidaknya sampai dia menemukan jalan pulang. Atau... sampai dia menemukan alasan untuk tetap tinggal.</p>
+
+<div class="atmosphere-quote">
+  "Di dunia lama, aku hanya merawat mesin. Di dunia baru ini... aku harus belajar menjadi manusia yang lebih dari sekadar kumpulan kode."
+</div>
+
+<div class="chapter-end">
+  <h2>— End of Chapter 1 —</h2>
+  <p>Next: Chapter 2 — <em>"The Guild, The Quest, and The First Error"</em></p>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="chapter-nav" style="border-top: 1px solid var(--panel-border); border-bottom: none; margin-top: 40px; border-radius: 0 0 10px 10px;">
+  <a href="../index.html">← Index</a>
+  <span class="nav-title">Ch.1 — Loading New World</span>
+  <a href="chapter-02.html">Next →</a>
+</nav>
+
+</div>
+
+</body>
+</html>

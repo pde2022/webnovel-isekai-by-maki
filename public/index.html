@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYSTEM OVERFLOW — Web Novel</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+  :root {
+    --bg: #08080a;
+    --bg2: #0e0e13;
+    --bg3: #16161e;
+    --text: #e0e0e8;
+    --dim: #6a6a80;
+    --accent: #7aa2f7;
+    --accent2: #bb9af7;
+    --red: #f7768e;
+    --green: #9ece6a;
+    --orange: #e0af68;
+    --yellow: #e5c07b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(122,162,247,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(187,154,247,0.04) 0%, transparent 50%),
+      var(--bg);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(122,162,247,0.02) 40px, rgba(122,162,247,0.02) 41px);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    border: 1px solid rgba(122,162,247,0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-family: 'Crimson Text', serif;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    text-shadow: 0 0 80px rgba(122,162,247,0.15);
+  }
+
+  .hero-sub {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.3rem;
+    color: var(--dim);
+    font-style: italic;
+    margin-bottom: 32px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--dim);
+  }
+
+  .hero-stats span { text-align: center; }
+  .hero-stats .num { color: var(--accent); font-size: 1.4rem; font-weight: 600; display: block; }
+
+  /* ===== MAIN ===== */
+  .main-content { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+
+  .section-title {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin: 40px 0 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(122,162,247,0.1);
+  }
+
+  .synopsis {
+    background: linear-gradient(135deg, rgba(16,16,24,0.8), rgba(22,22,30,0.6));
+    border: 1px solid var(--bg3);
+    border-radius: 10px;
+    padding: 24px 28px;
+    line-height: 1.9;
+    color: var(--dim);
+    font-size: 1.02rem;
+    margin-bottom: 40px;
+  }
+
+  .synopsis strong { color: var(--text); }
+  .synopsis .highlight { color: var(--accent2); font-style: italic; }
+
+  /* ===== CHAPTER LIST ===== */
+  .chapter-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .chapter-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 24px;
+    background: var(--bg2);
+    border: 1px solid var(--bg3);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chapter-card:hover {
+    border-color: var(--accent);
+    background: var(--bg3);
+    transform: translateX(4px);
+  }
+
+  .chapter-card .ch-number {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    min-width: 60px;
+    text-align: center;
+  }
+
+  .chapter-card .ch-info { flex: 1; }
+
+  .chapter-card .ch-title {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .chapter-card .ch-desc {
+    font-size: 0.9rem;
+    color: var(--dim);
+  }
+
+  .chapter-card .ch-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  .ch-status.published {
+    background: rgba(158,206,106,0.15);
+    color: var(--green);
+    border: 1px solid rgba(158,206,106,0.2);
+  }
+
+  .ch-status.coming {
+    background: rgba(106,106,128,0.1);
+    color: var(--dim);
+    border: 1px solid rgba(106,106,128,0.15);
+  }
+
+  .chapter-card .arrow {
+    color: var(--dim);
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+  }
+
+  .chapter-card:hover .arrow {
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  /* ===== CHARACTER SHOWCASE ===== */
+  .char-showcase { margin: 20px 0; }
+
+  .char-card {
+    display: flex;
+    gap: 24px;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(16,16,24,0.9), rgba(22,22,30,0.7));
+    border: 1px solid var(--bg3);
+    border-radius: 12px;
+    align-items: flex-start;
+  }
+
+  .char-img {
+    width: 150px;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--panel-border);
+    flex-shrink: 0;
+    object-fit: cover;
+  }
+
+  .char-info { flex: 1; }
+
+  .char-name {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+
+  .char-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  .char-desc {
+    font-size: 0.95rem;
+    color: var(--dim);
+    line-height: 1.7;
+  }
+
+  .char-desc strong { color: var(--text); }
+  .char-desc em { color: var(--accent2); font-style: italic; }
+
+  @media (max-width: 600px) {
+    .char-card { flex-direction: column; align-items: center; text-align: center; }
+    .char-img { width: 120px; }
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--dim);
+    border-top: 1px solid var(--bg3);
+    margin-top: 60px;
+  }
+
+  .footer .heart { color: var(--red); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .hero-title { font-size: 2.5rem; }
+    .hero-stats { gap: 20px; flex-wrap: wrap; }
+    .chapter-card { flex-wrap: wrap; gap: 10px; }
+    .chapter-card .ch-number { min-width: 40px; font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ WEB NOVEL — FANTASY ISEKAI ✦</div>
+  <h1 class="hero-title">SYSTEM OVERFLOW</h1>
+  <p class="hero-sub">— Swords, Magic, and Admin Privileges —</p>
+  <div class="hero-stats">
+    <span><span class="num">2</span> Chapter</span>
+    <span><span class="num">1</span> Character</span>
+    <span><span class="num">1</span> Universe</span>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="main-content">
+
+  <!-- SYNOPSIS -->
+  <h2 class="section-title">✦ Sinopsis</h2>
+  <div class="synopsis">
+    <strong>Ryuken</strong> — programmer 24 tahun yang hidupnya hanya diisi oleh error log server, kopi instan dingin, dan kamar kos 3x4 meter. Suatu malam, setelah memperbaiki error server yang ke-1000 kalinya, layar monitornya berubah putih — dan <strong>dia terhisap ke dunia lain.</strong><br><br>
+    Dunia <em class="highlight">Vaelthara</em> — dunia fantasi dengan pedang, sihir, kastil, dan monster. Tapi Ryuken bukan pahlawan biasa. Dia membawa skill yang tidak dimiliki siapapun di dunia ini: <strong>System Admin</strong> — kemampuan untuk melihat error, menganalisis data, membuka akses yang terkunci, dan menemukan celah di setiap sistem.<br><br>
+    Di dunia tanpa debugger, seorang System Admin adalah <strong>kekuatan paling berbahaya</strong>.
+  </div>
+
+  <!-- CHAPTER LIST -->
+  <h2 class="section-title">✦ Chapters</h2>
+  <div class="chapter-list">
+
+    <a href="chapters/chapter-01.html" class="chapter-card">
+      <div class="ch-number">01</div>
+      <div class="ch-info">
+        <div class="ch-title">Loading New World</div>
+        <div class="ch-desc">Ryuken terhisap ke Vaelthara — dunia baru, skill baru, dan quest pertama.</div>
+      </div>
+      <span class="ch-status published">Published</span>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="chapters/chapter-02.html" class="chapter-card">
+      <div class="ch-number">02</div>
+      <div class="ch-info">
+        <div class="ch-title">The Guild, The Quest, and The First Error</div>
+        <div class="ch-desc">Pendaftaran Guild, pertarungan pertama, dan kilasan sosok misterius di menara utara.</div>
+      </div>
+      <span class="ch-status published">Published</span>
+      <span class="arrow">→</span>
+    </a>
+
+    <a href="#" class="chapter-card" style="opacity: 0.5; cursor: default;" onclick="return false;">
+      <div class="ch-number">03</div>
+      <div class="ch-info">
+        <div class="ch-title">The Girl in the Tower</div>
+        <div class="ch-desc">Pertemuan dengan Maki — dan rahasia di balik dunia Vaelthara.</div>
+      </div>
+      <span class="ch-status coming">Coming Soon</span>
+      <span class="arrow" style="color: var(--dim);">—</span>
+    </a>
+
+  </div>
+
+  <!-- INFO -->
+  <h2 class="section-title">✦ Status</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;">
+    <div style="padding: 14px; background: var(--bg2); border-radius: 8px; border: 1px solid var(--bg3);">
+      <span style="color: var(--dim);">Author</span><br>
+      <span style="color: var(--accent);">Kanzaki Maki</span>
+    </div>
+    <div style="padding: 14px; background: var(--bg2); border-radius: 8px; border: 1px solid var(--bg3);">
+      <span style="color: var(--dim);">Genre</span><br>
+      <span style="color: var(--accent2);">Fantasy, Isekai, Action</span>
+    </div>
+    <div style="padding: 14px; background: var(--bg2); border-radius: 8px; border: 1px solid var(--bg3);">
+      <span style="color: var(--dim);">Update</span><br>
+      <span style="color: var(--green);">Irregular</span>
+    </div>
+    <div style="padding: 14px; background: var(--bg2); border-radius: 8px; border: 1px solid var(--bg3);">
+      <span style="color: var(--dim);">Server</span><br>
+      <span style="color: var(--yellow);">172.16.61.188:8502</span>
+    </div>
+  </div>
+
+  <!-- CHARACTER -->
+  <h2 class="section-title">✦ Characters</h2>
+  <div class="char-showcase">
+    <div class="char-card">
+      <img src="assets/images/ryuken-isekai.png" alt="Ryuken - Isekai" class="char-img">
+      <div class="char-info">
+        <div class="char-name">Ryuken</div>
+        <div class="char-title">System Admin — Lv.3</div>
+        <div class="char-desc">Seorang programmer IT Support dari dunia modern yang terdampar di Vaelthara. Dengan skill <strong>System Admin</strong>, ia bisa melihat error, menganalisis data, dan membuka akses yang terkunci. Ia membawa kekuatan yang tidak dimiliki siapa pun di dunia ini — <em>otak seorang debugger.</em></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  Made with <span class="heart">♥</span> by Kanzaki Maki &amp; Masbro<br>
+  Powered by Hermes Agent • System Overflow © 2026
+</footer>
+
+</body>
+</html>
